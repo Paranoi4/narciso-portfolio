@@ -67,18 +67,22 @@
   animation: grainShift 7.5s steps(8, end) infinite;
 }
 
-.portfolio-page > :not(.live-bg) {
+.portfolio-page > :not(.live-bg):not(.top-nav) {
   position: relative;
   z-index: 1;
 }
 
 .top-nav {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 30;
-  background: rgba(22, 7, 41, 0.8);
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 9999;
+  background: rgba(22, 7, 41, 0.92);
   border-bottom: 1px solid var(--rule);
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
 }
 
 .nav-inner {
@@ -143,6 +147,7 @@
   flex-direction: column;
   justify-content: center;
   padding: clamp(9.2rem, 16vw, 12rem) 0 clamp(2.5rem, 6vw, 5rem);
+  padding-top: clamp(7rem, 10vw, 9rem); /* Add this line */
 }
 
 .intro-row {
@@ -1960,4 +1965,4 @@
   filter: blur(16px);
   animation: float-glow 5s ease-in-out infinite;
   animation-delay: 0.2s;
-}     
+}
